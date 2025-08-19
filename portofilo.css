@@ -1,0 +1,209 @@
+/* Reset básico e fonte padrão */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Títulos e parágrafos */
+h1 {
+    font-size: 32px;
+    color: #0A2540;
+    margin-bottom: 15px; /* espaçamento abaixo do h1 */
+}
+
+h2 {
+    font-size: 25px;
+}
+
+p {
+    font-size: 18px;
+}
+
+/* Estilização dos botões */
+button {
+    width: 14rem;
+    height: 3rem;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background-image: linear-gradient(135deg, #75DBCD, #0A2540);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 1px 2px black;
+    cursor: pointer;
+    box-shadow: 0 0 20px #729ac1, 0 0 8px rgba(255, 255, 255, 0.4) inset;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de luz animada no botão */
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease-in-out;
+    transform: skewX(-20deg);
+}
+
+button:hover::after {
+    left: 100%;
+}
+
+/* Hover do botão com sombra e leve aumento */
+button:hover {
+    background-image: linear-gradient(135deg, #75DBCD, #0A2540);
+    box-shadow: 0 0 25px #75DBCD, 0 0 30px #0A2540;
+    transform: scale(1.03);
+}
+
+/* MENU PRINCIPAL */
+.menu {
+    width: 100%;
+    height: 12.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 0px 8px 2px rgba(0, 0, 0, 0.511);
+    background-image: linear-gradient(-45deg, rgb(13, 84, 185), rgb(0, 183, 255));
+    position: relative;
+    top: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.menuI {
+    width: 98%;
+    height: 98%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo do site */
+.logo {
+    font-size: 35px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Hover no logo com efeito de luz */
+.logo:hover {
+    text-shadow: 0 0 15px aquamarine;
+    cursor: pointer;
+}
+
+/* Botão menu mobile */
+#menuBurguer {
+    width: 48px;
+    cursor: pointer;
+    transition: 0.5ms width ease-in;
+}
+
+/* Estado ativo do botão */
+#menuBurguer.ativo {
+    width: 50px;
+    background: rgb(59, 239, 122);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgb(105, 192, 174);
+}
+
+/* Menu suspenso */
+.baseMenu {
+    width: 10rem;
+    height: 5rem;
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.724);
+    text-align: center;
+    position: absolute;
+    right: 0;
+    top: -8rem; /* inicial fora da tela */
+    background: white;
+    z-index: 0;
+}
+
+.baseMenu ul {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+}
+
+/* Links do menu */
+li,
+a {
+    text-decoration: none;
+    list-style: none;
+    color: rgb(6, 55, 92);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Animação de abrir menu */
+@keyframes abrirMenu {
+    0% {
+        top: -8rem;
+    }
+    100% {
+        top: 6rem;
+    }
+}
+
+.abrirMenu {
+    animation: abrirMenu 1s ease forwards;
+}
+
+.baseMenu ul li a {
+    position: relative;
+    display: inline-block;
+}
+
+/* Linha que aparece ao passar o mouse no link */
+.baseMenu ul li a::after {
+    content: "";
+    width: 0;
+    position: absolute;
+    left: 0;
+    height: 2px;
+    background: #0A2540;
+    transition: width 0.3s ease-in;
+    bottom: -1.5px;
+}
+
+.baseMenu ul li a:hover::after {
+    width: 100%;
+}
+
+/* BASE PRINCIPAL DO PORTFÓLIO */
+.baseAssunt{
+    width: 100%;
+    height: 81.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.baseAssuntI{
+    width: 98%;
+    height: 98%;
+    display: flex;
+    flex-direction: column; /* organiza os botões em coluna */
+    align-items: center;
+    justify-content: center;
+}
+
+.baseBtns{
+    width: 30rem;
+    display: flex;
+    justify-content: space-between; /* espaço entre os dois botões */
+}

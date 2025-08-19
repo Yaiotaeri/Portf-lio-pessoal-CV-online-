@@ -1,0 +1,106 @@
+/* Reset básico de margens, padding e box-sizing */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Cor de fundo da página */
+body{
+    background: rgb(12, 32, 91);
+}
+
+/* Remove marcação de lista */
+li{
+    list-style: none;
+}
+
+/* Estilização básica de links */
+a{
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Base centralizada que contém os links principais */
+.baseLink{
+    width: 30rem;
+    height: 20rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+/* Container interno com borda e sombra */
+.baseLinkI{
+    width: 98%;
+    height: 98%;
+    padding: 5px;
+    border: 2px solid rgba(0, 0, 0, 0.659);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 5px 15px 15px rgba(0, 0, 0, 0.679);
+}
+
+/* Lista de links dentro do container, centralizada */
+.baseLinkI ul{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+/* Botões dos links com cor, sombra e arredondamento */
+.baseLinkI ul li{
+  width: 8rem;
+  height: 3rem;
+  background-image: linear-gradient(135deg, #1030a1, #2c4fce);
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 1px 2px black;
+  cursor: pointer;
+  box-shadow: 0 0 20px #12309db1, 0 0 8px rgba(255, 255, 255, 0.4) inset;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Garante que o link dentro do botão fique branco */
+.baseLinkI ul li a{
+    color: white;
+}
+
+/* Efeito de luz passando sobre o botão */
+.baseLinkI ul li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.4s ease-in-out;
+  transform: skewX(-20deg);
+}
+
+/* Quando passar o mouse, a luz atravessa o botão */
+.baseLinkI ul li:hover::after {
+  left: 100%;
+}
+
+/* Efeito hover do botão: aumenta levemente e intensifica sombra */
+.baseLinkI ul li:hover {
+  background-image: linear-gradient(135deg, #1030a1, #2c4fce);
+  box-shadow: 0 0 25px #1030a1, 0 0 30px #12309db1;
+  transform: scale(1.03);
+}
